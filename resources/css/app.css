@@ -5842,6 +5842,10 @@ body.sales-register-page .sales-cart-items {
     padding: 22px 24px 36px;
 }
 
+.dashboard-main > .sidebar-visibility-toggle {
+    justify-self: end;
+}
+
 .dashboard-summary {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 16px;
@@ -6759,65 +6763,39 @@ body.sales-register-page .sales-cart-items {
     z-index: 4;
 }
 
-.sidebar-collapse {
-    position: absolute;
-    z-index: 2;
-    top: 14px;
-    right: -14px;
-    display: grid;
-    width: 28px;
-    height: 28px;
-    padding: 0;
-    place-items: center;
+.sidebar-visibility-toggle {
+    display: inline-flex;
+    min-height: 36px;
+    align-items: center;
+    gap: 8px;
+    flex: 0 0 auto;
+    padding: 0 11px;
     border: 1px solid #f1dce2;
-    border-radius: 50%;
+    border-radius: 10px;
     background: #fff;
-    box-shadow: 0 2px 6px rgb(118 65 78 / 12%);
     color: #d94063;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
     cursor: pointer;
     transition: background-color 150ms ease, border-color 150ms ease;
 }
 
-.sidebar-toggle {
-    position: fixed;
-    z-index: 20;
-    top: 96px;
-    left: 0;
-    display: grid;
-    width: 24px;
-    height: 48px;
-    padding: 0;
-    place-items: center;
-    border: 1px solid #f1dce2;
-    border-left: 0;
-    border-radius: 0 12px 12px 0;
-    background: #fff;
-    box-shadow: 2px 2px 6px rgb(118 65 78 / 12%);
-    color: #d94063;
-    cursor: pointer;
-    transition: background-color 150ms ease, border-color 150ms ease;
-}
-
-.sidebar-collapse:hover,
-.sidebar-toggle:hover {
+.sidebar-visibility-toggle:hover {
     border-color: #efb6c4;
     background: #fff0f4;
 }
 
-.sidebar-collapse:focus-visible,
-.sidebar-toggle:focus-visible {
+.sidebar-visibility-toggle:focus-visible {
     outline: 3px solid rgb(217 64 99 / 30%);
     outline-offset: 2px;
 }
 
-.sidebar-toggle[hidden] {
-    display: none;
-}
-
-.sidebar-collapse svg,
-.sidebar-toggle svg {
+.sidebar-visibility-toggle svg {
     width: 16px;
     height: 16px;
+    flex: 0 0 auto;
     fill: none;
     stroke: currentColor;
     stroke-linecap: round;
@@ -6826,8 +6804,7 @@ body.sales-register-page .sales-cart-items {
 }
 
 @media print {
-    .sidebar-collapse,
-    .sidebar-toggle {
+    .sidebar-visibility-toggle {
         display: none !important;
     }
 }

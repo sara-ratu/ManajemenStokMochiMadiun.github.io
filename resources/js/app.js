@@ -10,32 +10,45 @@ document.querySelectorAll('.products-app-shell').forEach((shell, index) => {
     const sidebarId = sidebar.id || `app-sidebar-${index + 1}`;
     sidebar.id = sidebarId;
 
-    const chevronLeft = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>';
-    const chevronRight = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
+    const visibilityButton = document.createElement('button');
+    visibilityButton.type = 'button';
+    visibilityButton.className = 'sidebar-visibility-toggle';
+    visibilityButton.setAttribute('aria-controls', sidebarId);
+    const visibilityButtonIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM9 5v14"/></svg>';
+    visibilityButton.innerHTML = visibilityButtonIcon;
+    const visibilityButtonLabel = document.createElement('span');
+    visibilityButton.append(visibilityButtonLabel);
 
-    const collapseButton = document.createElement('button');
-    collapseButton.type = 'button';
-    collapseButton.className = 'sidebar-collapse';
-    collapseButton.setAttribute('aria-controls', sidebarId);
-    collapseButton.setAttribute('aria-label', 'Sembunyikan menu navigasi');
-    collapseButton.title = 'Sembunyikan menu navigasi';
-    collapseButton.innerHTML = chevronLeft;
-    sidebar.prepend(collapseButton);
-
-    const expandButton = document.createElement('button');
-    expandButton.type = 'button';
-    expandButton.className = 'sidebar-toggle';
-    expandButton.setAttribute('aria-controls', sidebarId);
-    expandButton.setAttribute('aria-label', 'Tampilkan menu navigasi');
-    expandButton.title = 'Tampilkan menu navigasi';
-    expandButton.innerHTML = chevronRight;
-    shell.append(expandButton);
+    const dashboardMain = shell.querySelector('.dashboard-main');
+    const pageTopbar = shell.querySelector('.products-topbar');
+    if (dashboardMain instanceof HTMLElement) {
+        dashboardMain.prepend(visibilityButton);
+    } else if (pageTopbar instanceof HTMLElement) {
+        const toolbar = pageTopbar.querySelector('.sales-register-toolbar');
+        const account = pageTopbar.querySelector('.products-account');
+        if (toolbar instanceof HTMLElement) {
+            toolbar.append(visibilityButton);
+        } else if (account instanceof HTMLElement) {
+            pageTopbar.insertBefore(visibilityButton, account);
+        } else {
+            pageTopbar.append(visibilityButton);
+        }
+    } else {
+        const catalogTopbar = shell.previousElementSibling;
+        const brand = catalogTopbar instanceof HTMLElement && catalogTopbar.classList.contains('catalog-topbar')
+            ? catalogTopbar.querySelector('.catalog-brand')
+            : null;
+        if (brand instanceof HTMLElement) {
+            brand.after(visibilityButton);
+        }
+    }
 
     const updateSidebar = (isExpanded) => {
         sidebar.hidden = !isExpanded;
-        expandButton.hidden = isExpanded;
-        expandButton.setAttribute('aria-expanded', String(isExpanded));
-        collapseButton.setAttribute('aria-expanded', String(isExpanded));
+        visibilityButton.setAttribute('aria-expanded', String(isExpanded));
+        visibilityButton.setAttribute('aria-label', `${isExpanded ? 'Sembunyikan' : 'Tampilkan'} navigasi`);
+        visibilityButton.title = `${isExpanded ? 'Sembunyikan' : 'Tampilkan'} navigasi`;
+        visibilityButtonLabel.textContent = `${isExpanded ? 'Sembunyikan' : 'Tampilkan'} navigasi`;
     };
 
     let isExpanded = true;
@@ -57,8 +70,7 @@ document.querySelectorAll('.products-app-shell').forEach((shell, index) => {
     };
 
     updateSidebar(isExpanded);
-    collapseButton.addEventListener('click', () => setExpanded(false));
-    expandButton.addEventListener('click', () => setExpanded(true));
+    visibilityButton.addEventListener('click', () => setExpanded(!isExpanded));
 });
 
 const receiptWidthControl = document.querySelector('[data-receipt-width]');
