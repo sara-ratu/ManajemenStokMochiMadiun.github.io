@@ -115,4 +115,39 @@ class StockController extends Controller
 
         return redirect()->route('stocks.index')->with('status', 'Stok masuk berhasil dicatat.');
     }
+
+    public function destroy(int $stock): RedirectResponse
+    {
+        DB::transaction(function () use ($stock): void {
+            $record = DB::table('tr_stok')
+                ->where('id_stok', $stock)
+                ->lockForUpdate()
+                ->first();
+
+            if (! $record) {
+                abort(404);
+            }
+
+            $productId = $record->ms_produk_id_produk ?? $record->id_produk;
+            $product = Product::query()
+                ->where('id_produk', $productId)
+                ->lockForUpdate()
+                ->first();
+
+            if ($product) {
+                $adjustedStock = max(0, (int) $product->stok - (int) $record->jumlah);
+                if ($adjustedStock > 2147483647) {
+                    throw ValidationException::withMessages([
+                        'stok' => 'Penghapusan catatan akan melebihi batas stok yang dapat disimpan.',
+                    ]);
+                }
+                $product->stok = $adjustedStock;
+                $product->save();
+            }
+
+            DB::table('tr_stok')->where('id_stok', $stock)->delete();
+        });
+
+        return redirect()->route('stocks.index')->with('status', 'Catatan stok berhasil dihapus.');
+    }
 }

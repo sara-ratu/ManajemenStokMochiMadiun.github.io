@@ -63,6 +63,7 @@ Route::middleware('auth')->group(function () {
     Route::middleware('can:manage-stocks')->group(function () {
         Route::get('/stok', [StockController::class, 'index'])->name('stocks.index');
         Route::post('/stok', [StockController::class, 'store'])->name('stocks.store');
+        Route::delete('/stok/{stock}', [StockController::class, 'destroy'])->whereNumber('stock')->name('stocks.destroy');
     });
 
     Route::get('/riwayat', [HistoryController::class, 'index'])

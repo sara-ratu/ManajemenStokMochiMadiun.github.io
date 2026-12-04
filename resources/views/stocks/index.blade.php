@@ -130,6 +130,7 @@
                                     <th scope="col">Pergerakan</th>
                                     <th scope="col">Keterangan</th>
                                     <th scope="col">Petugas</th>
+                                    <th scope="col">Aksi</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -149,10 +150,19 @@
                                         </td>
                                         <td>{{ $stock->keterangan ?: '—' }}</td>
                                         <td>{{ $stock->nama_petugas ?: 'Pengguna #'.$stock->ms_user_id_user }}</td>
+                                        <td>
+                                            <form action="{{ route('stocks.destroy', $stock->id_stok) }}" method="POST" data-confirm-delete data-confirm-delete-title="Hapus Catatan Stok?" data-confirm-delete-message="Yakin ingin menghapus catatan stok ini? Jumlah pergerakan akan dibatalkan pada stok produk.">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button class="catalog-icon-action catalog-delete-action" type="submit" aria-label="Hapus catatan stok #{{ $stock->id_stok }}" title="Hapus catatan stok">
+                                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6"/></svg>
+                                                </button>
+                                            </form>
+                                        </td>
                                     </tr>
                                 @empty
                                     <tr>
-                                        <td class="stock-empty-cell" colspan="8">
+                                        <td class="stock-empty-cell" colspan="9">
                                             <span aria-hidden="true">📦</span>
                                             <strong>{{ $search !== '' ? 'Catatan stok tidak ditemukan' : 'Belum ada catatan stok' }}</strong>
                                             <span>{{ $search !== '' ? 'Coba kata pencarian lain.' : 'Catat stok masuk pertama untuk mulai mengelola persediaan.' }}</span>
@@ -222,6 +232,20 @@
                     <button class="dialog-submit-button" type="submit">Simpan Stok</button>
                 </div>
             </form>
+        </dialog>
+
+        <dialog class="delete-confirm-dialog" aria-labelledby="delete-confirm-title" aria-describedby="delete-confirm-message" data-delete-dialog>
+            <div class="delete-confirm-heading">
+                <h2 id="delete-confirm-title">Hapus Catatan Stok?</h2>
+                <button type="button" class="delete-confirm-close" aria-label="Tutup" data-close-delete-dialog>&times;</button>
+            </div>
+            <div class="delete-confirm-body">
+                <p id="delete-confirm-message">Yakin ingin menghapus catatan stok ini?</p>
+                <div class="delete-confirm-actions">
+                    <button type="button" class="delete-confirm-accept" data-confirm-delete-action>Ya, hapus</button>
+                    <button type="button" class="delete-confirm-cancel" data-close-delete-dialog>Batal</button>
+                </div>
+            </div>
         </dialog>
     @endcan
 </body>

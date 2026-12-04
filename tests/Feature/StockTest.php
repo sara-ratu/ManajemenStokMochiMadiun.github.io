@@ -83,7 +83,8 @@ class StockTest extends TestCase
             ->assertSee('Mochi Klasik')
             ->assertSee('Produksi pagi')
             ->assertSee('Mochi Admin')
-            ->assertSee('Catat Stok Masuk');
+            ->assertSee('Catat Stok Masuk')
+            ->assertSee('Hapus catatan stok');
     }
 
     public function test_cashier_can_record_incoming_stock_and_it_increases_product_stock(): void
@@ -184,6 +185,58 @@ class StockTest extends TestCase
 
         $this->assertDatabaseHas('ms_produk', ['id_produk' => 1, 'stok' => 2147483647]);
         $this->assertDatabaseCount('tr_stok', 0);
+    }
+
+    public function test_cashier_can_delete_incoming_stock_and_it_reverses_product_stock(): void
+    {
+        $this->signIn('Kasir');
+        $this->createCategory(1, 'Mochi Klasik');
+        $this->createProduct(1, 1, 'Mochi Stroberi', 15000, 12);
+        $this->createStockEntry(1, 1, 1, 'Mochi Admin');
+
+        $this->delete('/stok/1')
+            ->assertRedirect('/stok')
+            ->assertSessionHas('status', 'Catatan stok berhasil dihapus.');
+
+        $this->assertDatabaseMissing('tr_stok', ['id_stok' => 1]);
+        $this->assertDatabaseHas('ms_produk', ['id_produk' => 1, 'stok' => 10]);
+    }
+
+    public function test_deleting_outgoing_stock_restores_product_stock(): void
+    {
+        $this->signIn('Kasir');
+        $this->createCategory(1, 'Mochi Klasik');
+        $this->createProduct(1, 1, 'Mochi Stroberi', 15000, 3);
+        Schema::getConnection()->table('tr_stok')->insert([
+            'id_stok' => 2,
+            'id_produk' => '1',
+            'id_kategori' => 1,
+            'tanggal' => '2026-10-18',
+            'jumlah' => -5,
+            'keterangan' => 'Penjualan',
+            'ms_user_id_user' => '1',
+            'ms_produk_id_produk' => '1',
+        ]);
+
+        $this->delete('/stok/2')
+            ->assertRedirect('/stok')
+            ->assertSessionHas('status');
+
+        $this->assertDatabaseMissing('tr_stok', ['id_stok' => 2]);
+        $this->assertDatabaseHas('ms_produk', ['id_produk' => 1, 'stok' => 8]);
+    }
+
+    public function test_super_admin_cannot_delete_stock_entry(): void
+    {
+        $this->signIn();
+        $this->createCategory(1, 'Mochi Klasik');
+        $this->createProduct(1, 1, 'Mochi Stroberi', 15000, 12);
+        $this->createStockEntry(1, 1, 1, 'Mochi Admin');
+
+        $this->delete('/stok/1')->assertForbidden();
+
+        $this->assertDatabaseHas('tr_stok', ['id_stok' => 1]);
+        $this->assertDatabaseHas('ms_produk', ['id_produk' => 1, 'stok' => 12]);
     }
 
     public function test_daily_stock_reset_zeros_products_and_records_positive_stock_once(): void
