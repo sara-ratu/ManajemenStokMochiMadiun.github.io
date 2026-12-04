@@ -1,4 +1,9 @@
 import './bootstrap';
+import $ from 'jquery';
+import select2 from 'select2';
+import 'select2/dist/css/select2.css';
+
+select2(window, $);
 
 document.querySelectorAll('.products-app-shell').forEach((shell, index) => {
     const sidebar = shell.querySelector('.app-sidebar');
@@ -173,24 +178,22 @@ document.querySelectorAll('[data-password-toggle]').forEach((toggle) => {
     });
 });
 
-document.querySelectorAll('[data-stock-product-search]').forEach((search) => {
-    const form = search.closest('form');
-    const select = form?.querySelector('[data-stock-product-select]');
+document.querySelectorAll('[data-stock-product-select]').forEach((select) => {
+    const dialog = select.closest('[data-product-dialog]');
 
-    if (!(select instanceof HTMLSelectElement)) {
+    if (!(select instanceof HTMLSelectElement) || !(dialog instanceof HTMLDialogElement)) {
         return;
     }
 
-    search.addEventListener('input', () => {
-        const query = search.value.trim().toLocaleLowerCase('id-ID');
-
-        Array.from(select.options).slice(1).forEach((option) => {
-            option.hidden = query !== '' && !option.textContent.trim().toLocaleLowerCase('id-ID').includes(query);
-        });
-
-        if (select.selectedOptions[0]?.hidden) {
-            select.value = '';
-        }
+    $(select).select2({
+        dropdownParent: $(dialog),
+        language: {
+            noResults: () => 'Produk tidak ditemukan',
+        },
+        placeholder: 'Pilih produk',
+        width: '100%',
+    }).on('select2:open', () => {
+        dialog.querySelector('.select2-search__field')?.setAttribute('placeholder', 'Ketik nama produk...');
     });
 });
 
@@ -502,7 +505,12 @@ document.querySelectorAll('[data-product-dialog]').forEach((dialog) => {
     const openButton = document.querySelector(`[data-open-product-dialog="${dialog.id}"]`);
     openButton?.addEventListener('click', () => {
         dialog.showModal();
-        dialog.querySelector('input:not([type="hidden"])')?.focus();
+        const productSelect = dialog.querySelector('[data-stock-product-select]');
+        if (productSelect instanceof HTMLSelectElement) {
+            $(productSelect).next('.select2').find('.select2-selection').trigger('focus');
+        } else {
+            dialog.querySelector('input:not([type="hidden"])')?.focus();
+        }
     });
 
     dialog.querySelectorAll('[data-close-product-dialog]').forEach((button) => {

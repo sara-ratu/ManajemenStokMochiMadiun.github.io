@@ -705,6 +705,61 @@ body.login-page {
     opacity: 0.65;
 }
 
+.stock-product-field .select2-container {
+    width: 100% !important;
+    font: inherit;
+    font-size: 14px;
+}
+
+.stock-product-field .select2-container--default .select2-selection--single {
+    height: 54px;
+    border: 1px solid #ffb5c7;
+    border-radius: 11px;
+    background: #fff;
+    box-shadow: 0 3px 5px rgb(75 58 63 / 12%);
+}
+
+.stock-product-field .select2-container--default .select2-selection--single .select2-selection__rendered {
+    padding: 0 40px 0 13px;
+    color: #51464a;
+    line-height: 52px;
+}
+
+.stock-product-field .select2-container--default .select2-selection--single .select2-selection__placeholder {
+    color: #888;
+}
+
+.stock-product-field .select2-container--default .select2-selection--single .select2-selection__arrow {
+    top: 13px;
+    right: 9px;
+}
+
+.stock-product-field .select2-container--default.select2-container--focus .select2-selection--single,
+.stock-product-field .select2-container--default.select2-container--open .select2-selection--single {
+    border-color: #ed5b7b;
+    box-shadow: 0 0 0 3px rgb(255 69 110 / 12%);
+}
+
+.product-dialog .select2-dropdown {
+    border-color: #ffb5c7;
+    border-radius: 9px;
+    box-shadow: 0 4px 10px rgb(75 58 63 / 12%);
+    color: #51464a;
+    font-size: 14px;
+}
+
+.product-dialog .select2-container--default .select2-search--dropdown .select2-search__field {
+    min-height: 38px;
+    padding: 7px 10px;
+    border: 1px solid #ffb5c7;
+    border-radius: 7px;
+    outline: none;
+}
+
+.product-dialog .select2-container--default .select2-results__option--highlighted[aria-selected] {
+    background: #f77999;
+}
+
 .dialog-form-field input[type="file"] {
     min-height: 44px;
     padding: 7px;

@@ -189,10 +189,8 @@
 
                 <div class="dialog-form-grid">
                     <div class="dialog-form-field stock-product-field">
-                        <label for="stock-product-search">Cari Produk</label>
-                        <input id="stock-product-search" type="search" placeholder="Ketik nama produk..." autocomplete="off" data-stock-product-search>
-                        <label for="stock-product-id">Produk</label>
-                        <select id="stock-product-id" name="id_produk" required data-stock-product-select @if ($errors->has('id_produk')) aria-describedby="stock-product-error" @endif>
+                        <label for="stock-product-id">Cari Produk</label>
+                        <select id="stock-product-id" class="js-example-basic-single" name="id_produk" required data-stock-product-select @if ($errors->has('id_produk')) aria-describedby="stock-product-error" @endif>
                             <option value="">Pilih produk</option>
                             @foreach ($products as $product)
                                 <option value="{{ $product->id_produk }}" @selected((string) old('id_produk') === (string) $product->id_produk)>

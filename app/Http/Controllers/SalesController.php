@@ -20,8 +20,10 @@ class SalesController extends Controller
             'end_date' => ['nullable', 'required_with:start_date', 'date', 'after_or_equal:start_date'],
         ]);
 
-        $startDate = $filters['start_date'] ?? null;
-        $endDate = $filters['end_date'] ?? null;
+        $today = now('Asia/Jakarta')->toDateString();
+        $defaultDate = $request->user()->can('cashier') ? null : $today;
+        $startDate = $filters['start_date'] ?? $defaultDate;
+        $endDate = $filters['end_date'] ?? $defaultDate;
 
         $products = Product::query()
             ->with('category')
@@ -63,6 +65,7 @@ class SalesController extends Controller
             'products' => $products,
             'sales' => $sales,
             'search' => $filters['q'] ?? '',
+            'today' => $today,
             'startDate' => $startDate,
             'endDate' => $endDate,
             'productCount' => Product::query()->count(),

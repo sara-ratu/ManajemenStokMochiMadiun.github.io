@@ -205,26 +205,39 @@ class SalesTest extends TestCase
             ->assertDontSee('#3;', false);
     }
 
-    public function test_sales_history_can_be_filtered_by_a_custom_date_range(): void
+    public function test_sales_history_defaults_to_today_and_can_be_filtered_by_a_custom_date_range(): void
     {
         $this->signIn('SuperAdmin');
         $this->createSale(1, \Illuminate\Support\Carbon::parse('2026-10-23 12:00:00'));
         $this->createSale(2, \Illuminate\Support\Carbon::parse('2026-10-22 12:00:00'));
         $this->createSale(3, \Illuminate\Support\Carbon::parse('2026-10-19 12:00:00'));
 
-        $this->get('/transaksi-penjualan?start_date=2026-10-22&end_date=2026-10-23')
-            ->assertOk()
-            ->assertSee('#1')
-            ->assertSee('#2')
-            ->assertDontSee('#3')
-            ->assertSee('2 transaksi');
+        \Illuminate\Support\Carbon::setTestNow('2026-10-23 13:00:00');
 
-        $this->get('/transaksi-penjualan')
-            ->assertOk()
-            ->assertSee('#1')
-            ->assertSee('#2')
-            ->assertSee('#3')
-            ->assertSee('3 transaksi');
+        try {
+            $this->get('/transaksi-penjualan?start_date=2026-10-22&end_date=2026-10-23')
+                ->assertOk()
+                ->assertSee('#1')
+                ->assertSee('#2')
+                ->assertDontSee('#3')
+                ->assertSee('2 transaksi')
+                ->assertSee('>Hari ini</a>', false);
+
+            $this->get('/transaksi-penjualan')
+                ->assertOk()
+                ->assertSee('#1')
+                ->assertDontSee('#2')
+                ->assertDontSee('#3')
+                ->assertSee('1 transaksi')
+                ->assertSee('name="start_date" value="2026-10-23"', false)
+                ->assertSee('name="end_date" value="2026-10-23"', false)
+                ->assertDontSee('>Hari ini</a>', false)
+                ->assertViewHas('startDate', '2026-10-23')
+                ->assertViewHas('endDate', '2026-10-23')
+                ->assertViewHas('salesCount', 1);
+        } finally {
+            \Illuminate\Support\Carbon::setTestNow();
+        }
     }
 
     public function test_custom_sales_history_range_requires_valid_ordered_dates(): void

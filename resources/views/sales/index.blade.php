@@ -242,8 +242,8 @@
                         </div>
                         <div class="sales-history-filter-actions">
                             <button class="sales-history-filter-submit" type="submit">Terapkan</button>
-                            @if ($startDate || $endDate)
-                                <a class="stock-clear-filter" href="{{ route('sales.index', $search !== '' ? ['q' => $search] : []) }}">Reset</a>
+                            @if ($startDate !== $today || $endDate !== $today)
+                                <a class="stock-clear-filter" href="{{ route('sales.index', $search !== '' ? ['q' => $search] : []) }}">Hari ini</a>
                             @endif
                             @cannot('cashier')
                                 <span class="sales-report-actions">
