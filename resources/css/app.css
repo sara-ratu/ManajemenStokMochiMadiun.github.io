@@ -1244,6 +1244,28 @@ body.login-page {
     border-top: 1px solid #f4e5e9;
 }
 
+.catalog-pagination [role="navigation"] a,
+.catalog-pagination [role="navigation"] [aria-disabled="true"] > span {
+    border-color: #f1dce2 !important;
+    background-color: #fff !important;
+    color: #75696d !important;
+}
+
+.catalog-pagination [role="navigation"] [aria-current="page"] > span {
+    border-color: #f1dce2 !important;
+    background-color: #fff0f4 !important;
+    color: #d94063 !important;
+}
+
+.catalog-pagination [role="navigation"] a:hover {
+    background-color: #fff0f4 !important;
+    color: #d94063 !important;
+}
+
+.catalog-pagination [role="navigation"] [aria-disabled="true"] > span {
+    color: #b5a7ab !important;
+}
+
 .products-app-shell {
     display: flex;
     min-height: 100vh;
@@ -2836,72 +2858,6 @@ body.sales-register-page.sales-sidebar-visible .app-sidebar {
     min-width: 0;
     align-items: center;
     gap: 14px;
-}
-
-.sales-sidebar-toggle {
-    display: inline-flex;
-    width: 36px;
-    height: 36px;
-    align-items: center;
-    justify-content: center;
-    padding: 0;
-    border: 1px solid rgb(48 52 58 / 8%);
-    border-radius: 11px;
-    background: #f3f3f4;
-    box-shadow: none;
-    color: #2c2b30;
-    cursor: pointer;
-    font: inherit;
-}
-
-.sales-sidebar-toggle:hover {
-    border-color: rgb(32 32 32 / 14%);
-    background: #eaeaec;
-}
-
-.sales-sidebar-toggle:focus-visible {
-    outline: 3px solid rgb(237 91 123 / 25%);
-    outline-offset: 2px;
-}
-
-.sales-sidebar-toggle-icon {
-    display: inline-flex;
-    width: 18px;
-    height: 18px;
-    align-items: center;
-    justify-content: center;
-    color: #74767b;
-    flex-shrink: 0;
-}
-
-.sales-sidebar-toggle-icon svg {
-    width: 17px;
-    height: 17px;
-    stroke: currentColor;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    stroke-width: 1.7;
-    fill: none;
-}
-
-.sales-sidebar-toggle.is-visible .sales-sidebar-toggle-icon {
-    color: #b74762;
-}
-
-.sales-sidebar-toggle.is-visible {
-    background: #fff0f3;
-}
-
-.sales-sidebar-toggle.is-visible:hover {
-    background: #ffe6ec;
-}
-
-.sales-sidebar-toggle-icon svg rect {
-    stroke: currentColor;
-}
-
-.sales-sidebar-toggle-icon svg path {
-    stroke: currentColor;
 }
 
 body.sales-register-page .sales-main {
@@ -5897,10 +5853,6 @@ body.sales-register-page .sales-cart-items {
     padding: 22px 24px 36px;
 }
 
-.dashboard-main > .sidebar-visibility-toggle {
-    justify-self: end;
-}
-
 .dashboard-summary {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 16px;
@@ -6818,39 +6770,65 @@ body.sales-register-page .sales-cart-items {
     z-index: 4;
 }
 
-.sidebar-visibility-toggle {
-    display: inline-flex;
-    min-height: 36px;
-    align-items: center;
-    gap: 8px;
-    flex: 0 0 auto;
-    padding: 0 11px;
+.sidebar-collapse {
+    position: absolute;
+    z-index: 2;
+    top: 14px;
+    right: -14px;
+    display: grid;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    place-items: center;
     border: 1px solid #f1dce2;
-    border-radius: 10px;
+    border-radius: 50%;
     background: #fff;
+    box-shadow: 0 2px 6px rgb(118 65 78 / 12%);
     color: #d94063;
-    font: inherit;
-    font-size: 12px;
-    font-weight: 700;
-    white-space: nowrap;
     cursor: pointer;
     transition: background-color 150ms ease, border-color 150ms ease;
 }
 
-.sidebar-visibility-toggle:hover {
+.sidebar-toggle {
+    position: fixed;
+    z-index: 20;
+    top: 96px;
+    left: 0;
+    display: grid;
+    width: 24px;
+    height: 48px;
+    padding: 0;
+    place-items: center;
+    border: 1px solid #f1dce2;
+    border-left: 0;
+    border-radius: 0 12px 12px 0;
+    background: #fff;
+    box-shadow: 2px 2px 6px rgb(118 65 78 / 12%);
+    color: #d94063;
+    cursor: pointer;
+    transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.sidebar-collapse:hover,
+.sidebar-toggle:hover {
     border-color: #efb6c4;
     background: #fff0f4;
 }
 
-.sidebar-visibility-toggle:focus-visible {
+.sidebar-collapse:focus-visible,
+.sidebar-toggle:focus-visible {
     outline: 3px solid rgb(217 64 99 / 30%);
     outline-offset: 2px;
 }
 
-.sidebar-visibility-toggle svg {
+.sidebar-toggle[hidden] {
+    display: none;
+}
+
+.sidebar-collapse svg,
+.sidebar-toggle svg {
     width: 16px;
     height: 16px;
-    flex: 0 0 auto;
     fill: none;
     stroke: currentColor;
     stroke-linecap: round;
@@ -6859,7 +6837,8 @@ body.sales-register-page .sales-cart-items {
 }
 
 @media print {
-    .sidebar-visibility-toggle {
+    .sidebar-collapse,
+    .sidebar-toggle {
         display: none !important;
     }
 }
