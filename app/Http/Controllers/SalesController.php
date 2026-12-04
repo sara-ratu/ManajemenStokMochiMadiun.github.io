@@ -178,7 +178,7 @@ if (! $startDate && ! $endDate) {
         ]);
     }
 
-    public function exportReport(Request $request): Response
+    public function exportReport(Request $request): Response|View
     {
         $filters = $request->validate([
             'start_date' => ['nullable', 'required_with:end_date', 'date_format:Y-m-d'],
@@ -196,6 +196,13 @@ if (! $startDate && ! $endDate) {
             ->orderBy('tr_pesanan.tanggal')
             ->orderBy('tr_pesanan.id_pesanan')
             ->get();
+
+                if ($request->boolean('preview')) {
+            return view('sales.export-preview', [
+                'sales' => $sales,
+                'filters' => $filters,
+            ]);
+        }
 
         $csv = fopen('php://temp', 'r+');
         if ($csv === false) {

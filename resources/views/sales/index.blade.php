@@ -241,7 +241,7 @@
                             @cannot('cashier')
                                 <span class="sales-report-actions">
                                     <a class="sales-report-action" href="{{ route('sales.print', array_filter(['start_date' => $startDate, 'end_date' => $endDate])) }}" target="_blank" rel="noopener">Cetak laporan</a>
-                                    <a class="sales-report-action sales-report-action-export" href="{{ route('sales.export', array_filter(['start_date' => $startDate, 'end_date' => $endDate])) }}">Ekspor CSV</a>
+                                    <a class="sales-report-action sales-report-action-export" href="{{ route('sales.export', array_filter(['start_date' => $startDate, 'end_date' => $endDate, 'preview' => 1])) }}">Ekspor CSV</a> 
                                 </span>
                             @endcannot
                         </div>
