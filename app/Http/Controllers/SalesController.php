@@ -25,6 +25,11 @@ class SalesController extends Controller
         $startDate = $filters['start_date'] ?? $defaultDate;
         $endDate = $filters['end_date'] ?? $defaultDate;
 
+        // Kalau tanggal belum dipilih, tampilkan penjualan hari ini
+if (! $startDate && ! $endDate) {
+    $startDate = $endDate = now('Asia/Jakarta')->toDateString();
+}
+
         $products = Product::query()
             ->with('category')
             ->when($filters['q'] ?? null, function ($query, string $search): void {

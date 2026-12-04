@@ -22,6 +22,13 @@ class HistoryController extends Controller
         $endDate = $filters['end_date'] ?? null;
         $status = $filters['status'] ?? null;
 
+        // Kalau tanggal belum dipilih, tampilkan riwayat hari ini
+if (! $startDate && ! $endDate) {
+    $today = now('Asia/Jakarta')->toDateString();
+    $startDate = $today;
+    $endDate = $today;
+}
+
         $sales = null;
         $stocks = null;
 
